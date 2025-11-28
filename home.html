@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FitGear Pro</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-900 text-white font-sans">
+
+
+<header class="fixed top-3 left-1/2 -translate-x-1/2 w-[92%] rounded-2xl bg-black/40 backdrop-blur-lg z-50">
+  <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <a href="home.html" class="flex items-center gap-3">
+        <img src="https://uploads.onecompiler.io/445s8tvxn/445qaqqbh/ChatGPT_Image_Nov_22__2025__03_10_11_PM-removebg-preview%20(1)%201%20(1).png" 
+             alt="FitGear Pro Logo" class="h-30 w-auto object-contain">
+      </a>
+    </div>
+
+    <nav class="hidden md:flex items-center gap-10 text-gray-200">
+      <a href="home.html" class="hover:text-white transition">Home</a>
+      <a href="categories.html" class="hover:text-white transition">Categories</a>
+      <a href="topsellers.html" class="hover:text-white transition">Top Sellers</a>
+    </nav>
+
+    <div class="flex items-center gap-6 text-gray-200">
+      <a href="login.html" class="hover:text-white transition">
+        <i class="bi bi-person-fill text-xl"></i>
+      </a>
+
+      <a href="cart.html" class="hover:text-white transition relative">
+        <i class="bi bi-cart-fill text-xl"></i>
+        <span id="cart-count" class="absolute -top-2 -right-2 bg-red-500 text-white rounded-full text-xs w-5 h-5 flex items-center justify-center hidden">0</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+
+<section class="relative h-[650px] w-full flex items-center justify-start bg-cover bg-center pl-20"
+  style="background-image: url('https://uploads.onecompiler.io/445s8tvxn/445qaqqbh/pexels-823sl-2294361.jpg');">
+  
+  <div class="absolute inset-0 bg-black/60"></div>
+
+  <div class="relative z-10 max-w-7xl px-6">
+    <h1 class="text-5xl md:text-6xl font-extrabold leading-tight max-w-xl">
+      Elevate Your<br />Fitness Journey
+    </h1>
+
+    <p class="text-lg md:text-xl mt-4 max-w-lg text-gray-300">
+      Premium equipment and gear for athletes who demand the best.
+    </p>
+
+    <div class="mt-6 flex gap-4">
+      <a href="categories.html" class="bg-white text-black px-7 py-3 rounded-lg font-medium hover:bg-gray-200 transition">Shop now</a>
+      <a href="topsellers.html" class="border border-white px-7 py-3 rounded-lg text-white hover:bg-white hover:text-black transition">
+        View top sellers
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<section class="py-12 bg-gray-50 text-black">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="row text-center">
+      <div class="col-md-3 mb-4">
+        <div class="w-16 h-16 mb-3 rounded-lg mx-auto">
+          <img src="https://uploads.onecompiler.io/445s8tvxn/445qaqqbh/Screenshot%20from%202025-11-19%2018-42-18.png" 
+               class="w-16 h-16 object-cover rounded-lg" />
+        </div>
+        <h3 class="font-semibold text-xl text-gray-900">Free Shipping</h3>
+        <p class="text-gray-600 text-sm">On orders over $50</p>
+      </div>
+
+      <div class="col-md-3 mb-4">
+        <div class="w-16 h-16 mb-3 rounded-lg mx-auto">
+          <img src="https://uploads.onecompiler.io/445s8tvxn/445qaqqbh/Screenshot%20from%202025-11-19%2018-43-26.png" 
+               class="w-16 h-16 object-cover rounded-lg" />
+        </div>
+        <h3 class="font-semibold text-xl text-gray-900">Quality Guarantee</h3>
+        <p class="text-gray-600 text-sm">Premium products only</p>
+      </div>
+
+      <div class="col-md-3 mb-4">
+        <div class="w-16 h-16 mb-3 rounded-lg mx-auto">
+          <img src="https://uploads.onecompiler.io/445s8tvxn/445qaqqbh/Screenshot%20from%202025-11-19%2018-43-26.png"
+               class="w-16 h-16 object-cover rounded-lg" />
+        </div>
+        <h3 class="font-semibold text-xl text-gray-900">Secure Payment</h3>
+        <p class="text-gray-600 text-sm">100% secure checkout</p>
+      </div>
+
+      <div class="col-md-3 mb-4">
+        <div class="w-16 h-16 mb-3 rounded-lg mx-auto">
+         <img src="https://uploads.onecompiler.io/445s8tvxn/445qaqqbh/Screenshot%20from%202025-11-19%2018-43-55.png"
+              class="w-16 h-16 object-cover rounded-lg" />
+        </div>
+        <h3 class="font-semibold text-xl text-gray-900">Expert Support</h3>
+        <p class="text-gray-600 text-sm">24/7 customer service</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="top-sellers" class="py-16" style="background-color: #45444A;">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="inline-block bg-white px-6 py-3 rounded-lg mb-10 shadow">
+      <h2 class="text-2xl font-semibold text-black leading-tight">Featured Products</h2>
+      <p class="text-gray-700 text-sm -mt-1">Check out our most popular items</p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-3">
+        <div class="card h-100">
+          <img src="https://uploads.onecompiler.io/445s8tvxn/445qaqqbh/pexels-mart-production-8032746.jpg" class="card-img-top" alt="Yoga Mat" style="height: 200px; object-fit: cover;">
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title">Premium Yoga Mat</h5>
+            <p class="card-text text-muted">Non-slip, eco-friendly yoga mat with superior cushioning</p>
+            <p class="fw-bold text-black">$49.99</p>
+            <button class="btn btn-dark mt-auto add-to-cart-btn" 
+                    data-id="1"
+                    data-name="Premium Yoga Mat"
+                    data-price="49.99"
+                    data-image="https://uploads.onecompiler.io/445s8tvxn/445qaqqbh/pexels-mart-production-8032746.jpg"
+                    data-category="Yoga & Pilates">
+              Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3">
+        <div class="card h-100">
+          <img src="https://images.unsplash.com/photo-1739132268718-53d64165d29a" class="card-img-top" alt="Running Shoes" style="height: 200px; object-fit: cover;">
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title">Pro Running Shoes</h5>
+            <p class="card-text text-muted">Lightweight running shoes with responsive cushioning</p>
+            <p class="fw-bold text-black">$129.99</p>
+            <button class="btn btn-dark mt-auto add-to-cart-btn" 
+                    data-id="2"
+                    data-name="Pro Running Shoes"
+                    data-price="129.99"
+                    data-image="https://images.unsplash.com/photo-1739132268718-53d64165d29a"
+                    data-category="Footwear">
+              Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3">
+        <div class="card h-100">
+          <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48" class="card-img-top" alt="Dumbbells" style="height: 200px; object-fit: cover;">
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title">Adjustable Dumbbells Set</h5>
+            <p class="card-text text-muted">Space-saving adjustable dumbbells from 5–52.5 lbs</p>
+            <p class="fw-bold text-black">$299.99</p>
+            <button class="btn btn-dark mt-auto add-to-cart-btn" 
+                    data-id="3"
+                    data-name="Adjustable Dumbbells Set"
+                    data-price="299.99"
+                    data-image="https://images.unsplash.com/photo-1534438327276-14e5300c3a48"
+                    data-category="Strength Training">
+              Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3">
+        <div class="card h-100">
+          <img src="https://images.unsplash.com/photo-1704650311540-e3b58fa6dc74" class="card-img-top" alt="Protein Powder" style="height: 200px; object-fit: cover;">
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title">Whey Protein Powder</h5>
+            <p class="card-text text-muted">100% pure whey protein isolate, 25g protein per serving</p>
+            <p class="fw-bold text-black">$59.99</p>
+            <button class="btn btn-dark mt-auto add-to-cart-btn" 
+                    data-id="4"
+                    data-name="Whey Protein Powder"
+                    data-price="59.99"
+                    data-image="https://images.unsplash.com/photo-1704650311540-e3b58fa6dc74"
+                    data-category="Nutrition">
+              Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="py-16 bg-gray-50 text-black">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="text-center mb-12">
+      <h2 class="text-2xl font-semibold mb-1">Shop by Category</h2>
+      <p class="text-gray-600 text-sm">Find exactly what you need for your workout</p>
+    </div>
+
+    <div class="row g-4">
+      
+      <div class="col-md-6 col-lg-4">
+        <a href="categories.html#strength-training" class="text-decoration-none">
+          <div class="position-relative h-48 rounded-xl overflow-hidden shadow bg-cover bg-center category-link"
+            style="background-image:url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48');"
+            data-category="Strength Training">
+            <div class="position-absolute top-0 start-0 w-100 h-100 bg-gradient-to-t from-black/70 to-black/20"></div>
+            <div class="position-absolute bottom-0 start-0 text-white p-3">
+              <h3 class="font-semibold text-lg">Strength Training</h3>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      
+      <div class="col-md-6 col-lg-4">
+        <a href="categories.html#yoga-pilates" class="text-decoration-none">
+          <div class="position-relative h-48 rounded-xl overflow-hidden shadow bg-cover bg-center category-link"
+            style="background-image:url('https://uploads.onecompiler.io/445s8tvxn/445qaqqbh/pexels-mart-production-8032746.jpg');"
+            data-category="Yoga & Pilates">
+            <div class="position-absolute top-0 start-0 w-100 h-100 bg-gradient-to-t from-black/70 to-black/20"></div>
+            <div class="position-absolute bottom-0 start-0 text-white p-3">
+              <h3 class="font-semibold text-lg">Yoga & Pilates</h3>
+            </div>
+          </div>
+        </a>
+      </div>
+
+    
+      <div class="col-md-6 col-lg-4">
+        <a href="categories.html#footwear" class="text-decoration-none">
+          <div class="position-relative h-48 rounded-xl overflow-hidden shadow bg-cover bg-center category-link"
+            style="background-image:url('https://images.unsplash.com/photo-1739132268718-53d64165d29a');"
+            data-category="Footwear">
+            <div class="position-absolute top-0 start-0 w-100 h-100 bg-gradient-to-t from-black/70 to-black/20"></div>
+            <div class="position-absolute bottom-0 start-0 text-white p-3">
+              <h3 class="font-semibold text-lg">Footwear</h3>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      
+      <div class="col-md-6 col-lg-4">
+        <a href="categories.html#nutrition" class="text-decoration-none">
+          <div class="position-relative h-48 rounded-xl overflow-hidden shadow bg-cover bg-center category-link"
+            style="background-image:url('https://images.unsplash.com/photo-1704650311540-e3b58fa6dc74');"
+            data-category="Nutrition">
+            <div class="position-absolute top-0 start-0 w-100 h-100 bg-gradient-to-t from-black/70 to-black/20"></div>
+            <div class="position-absolute bottom-0 start-0 text-white p-3">
+              <h3 class="font-semibold text-lg">Nutrition</h3>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      
+      <div class="col-md-6 col-lg-4">
+        <a href="categories.html#cycling" class="text-decoration-none">
+          <div class="position-relative h-48 rounded-xl overflow-hidden shadow bg-cover bg-center category-link"
+            style="background-image:url('https://images.unsplash.com/photo-1723691074669-3ef7e3673213');"
+            data-category="Cycling">
+            <div class="position-absolute top-0 start-0 w-100 h-100 bg-gradient-to-t from-black/70 to-black/20"></div>
+            <div class="position-absolute bottom-0 start-0 text-white p-3">
+              <h3 class="font-semibold text-lg">Cycling Training</h3>
+            </div>
+          </div>
+        </a>
+      </div>
+
+    
+      <div class="col-md-6 col-lg-4">
+        <a href="categories.html#team-sports" class="text-decoration-none">
+          <div class="position-relative h-48 rounded-xl overflow-hidden shadow bg-cover bg-center category-link"
+            style="background-image:url('https://images.unsplash.com/photo-1600123075504-a3a8c01d78a3');"
+            data-category="Team Sports">
+            <div class="position-absolute top-0 start-0 w-100 h-100 bg-gradient-to-t from-black/70 to-black/20"></div>
+            <div class="position-absolute bottom-0 start-0 text-white p-3">
+              <h3 class="font-semibold text-lg">Team Sports</h3>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-20" style="background-color:#45444A;">
+  <div class="max-w-3xl mx-auto text-center px-4">
+    <h2 class="text-3xl font-semibold text-white mb-4">Ready to Start Your Journey?</h2>
+    <p class="text-gray-300 text-lg mb-8">
+      Join thousands of athletes who trust FitGear Pro
+    </p>
+    <a href="categories.html" class="px-6 py-3 bg-white text-black rounded-lg hover:bg-gray-200 transition">
+      Shop Now
+    </a>
+  </div>
+</section>
+
+<footer class="py-16 text-gray-300" style="background-color:#15142B;">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="row">
+      <div class="col-md-6 col-lg-3 mb-4">
+        <h3 class="text-white text-lg font-semibold mb-4">About FitGear Pro</h3>
+        <p class="text-gray-400 leading-relaxed">
+          Your one-stop shop for premium fitness and sports equipment.
+        </p>
+      </div>
+
+      <div class="col-md-6 col-lg-3 mb-4">
+        <h3 class="text-white text-lg font-semibold mb-4">Quick Links</h3>
+        <ul class="space-y-2 text-gray-400">
+          <li><a href="#" class="hover:text-white">About Us</a></li>
+          <li><a href="#" class="hover:text-white">Contact</a></li>
+          <li><a href="#" class="hover:text-white">Shipping Info</a></li>
+          <li><a href="#" class="hover:text-white">Returns</a></li>
+        </ul>
+      </div>
+
+      <div class="col-md-6 col-lg-3 mb-4">
+        <h3 class="text-white text-lg font-semibold mb-4">Contact Us</h3>
+        <ul class="space-y-2 text-gray-400">
+          <li>1-800-FITGEAR</li>
+          <li>support@fitgearpro.com</li>
+          <li>123 Fitness Ave, CA</li>
+        </ul>
+      </div>
+
+      <div class="col-md-6 col-lg-3 mb-4">
+        <h3 class="text-white text-lg font-semibold mb-4">Follow Us</h3>
+        <div class="flex items-center space-x-4">
+          <span>Instagram</span>
+          <span>Twitter</span>
+          <span>Facebook</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center text-gray-500 text-sm mt-10">
+      © 2025 FitGear Pro. All rights reserved.
+    </div>
+  </div>
+</footer>
+
+<script>
+
+(function() {
+  
+  function getCart() {
+    return JSON.parse(localStorage.getItem('cart') || '[]');
+  }
+
+  
+  function saveCart(cart) {
+    localStorage.setItem('cart', JSON.stringify(cart));
+    updateCartCount();
+  }
+
+  
+  function updateCartCount() {
+    const cart = getCart();
+    const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+    const cartCountEl = document.getElementById('cart-count');
+    
+    if (count > 0) {
+      cartCountEl.textContent = count;
+      cartCountEl.classList.remove('hidden');
+    } else {
+      cartCountEl.classList.add('hidden');
+    }
+  }
+
+  
+  function addToCart(product) {
+    const cart = getCart();
+    const existing = cart.find(item => item.id === product.id);
+    
+    if (existing) {
+      existing.quantity += 1;
+    } else {
+      cart.push({...product, quantity: 1});
+    }
+    
+    saveCart(cart);
+  }
+
+
+  document.addEventListener('DOMContentLoaded', function() {
+    updateCartCount();
+    
+    
+    document.querySelectorAll('.add-to-cart-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        const product = {
+          id: this.dataset.id,
+          name: this.dataset.name,
+          price: parseFloat(this.dataset.price),
+          image: this.dataset.image,
+          category: this.dataset.category
+        };
+        
+        addToCart(product);
+        
+    
+        const original = this.textContent;
+        this.textContent = '✓ Added!';
+        this.classList.add('btn-success');
+        this.classList.remove('btn-dark');
+        
+        setTimeout(() => {
+          this.textContent = original;
+          this.classList.remove('btn-success');
+          this.classList.add('btn-dark');
+        }, 1500);
+      });
+    });
+
+    
+    document.querySelectorAll('.category-link').forEach(link => {
+      link.addEventListener('click', function() {
+        localStorage.setItem('selectedCategory', this.dataset.category);
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>
