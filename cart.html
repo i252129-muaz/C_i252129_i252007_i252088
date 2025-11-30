@@ -6,121 +6,649 @@
     <title>FitGear Pro - Shopping Cart</title>
     
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
     <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        
+        body {
+            margin: 0;
+            padding: 0;
+            background: #f9fafb;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        
+        .main-header {
+            position: fixed;
+            top: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 92%;
+            border-radius: 16px;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-logo {
+            height: 120px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .menu-nav {
+            display: none;
+            align-items: center;
+            gap: 40px;
+            color: #d1d5db;
+        }
+
+        @media (min-width: 768px) {
+            .menu-nav {
+                display: flex;
+            }
+        }
+
+        .menu-link {
+            color: #d1d5db;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .menu-link:hover {
+            color: white;
+        }
+
+        .top-icons {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            color: #d1d5db;
+        }
+
+        .icon-btn {
+            color: #d1d5db;
+            text-decoration: none;
+            transition: color 0.2s;
+            position: relative;
+        }
+
+        .icon-btn:hover {
+            color: white;
+        }
+
+        .item-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #ef4444;
+            color: white;
+            border-radius: 50%;
+            font-size: 0.75rem;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .item-count.hidden {
+            display: none;
+        }
+
+        
+        .content-wrapper {
+            padding-top: 128px;
+            padding-left: 24px;
+            padding-right: 24px;
+            padding-bottom: 64px;
+        }
+
+        @media (min-width: 640px) {
+            .content-wrapper {
+                padding-left: 32px;
+                padding-right: 32px;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .content-wrapper {
+                padding-left: 64px;
+                padding-right: 64px;
+            }
+        }
+
+        .cart-heading {
+            font-size: 1.875rem;
+            font-weight: 700;
+            margin-bottom: 32px;
+            color: #111827;
+        }
+
+        
+        .cart-items-list {
+            margin-bottom: 32px;
+        }
+
+        .item-card {
+            background: white;
+            border: none;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            margin-bottom: 16px;
+        }
+
+        .item-body {
+            padding: 16px;
+        }
+
+        .item-row {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        @media (max-width: 767px) {
+            .item-row {
+                flex-wrap: wrap;
+            }
+        }
+
+        .item-img-col {
+            flex: 0 0 auto;
+            width: 100%;
+            max-width: 120px;
+            margin-bottom: 12px;
+        }
+
+        @media (min-width: 768px) {
+            .item-img-col {
+                width: 16.666667%;
+                margin-bottom: 0;
+            }
+        }
+
+        .product-img {
+            width: 100%;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+
+        .item-info-col {
+            flex: 1;
+            margin-bottom: 12px;
+        }
+
+        @media (min-width: 768px) {
+            .item-info-col {
+                width: 33.333333%;
+                margin-bottom: 0;
+            }
+        }
+
+        .category-badge {
+            display: inline-block;
+            background: #f3f4f6;
+            color: #111827;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            margin-bottom: 8px;
+        }
+
+        .item-title {
+            font-weight: 700;
+            margin-bottom: 4px;
+            font-size: 1.125rem;
+            color: #111827;
+        }
+
+        .item-price-text {
+            color: #6b7280;
+            margin: 0;
+        }
+
+        .qty-control-col {
+            flex: 0 0 auto;
+            margin-bottom: 12px;
+        }
+
+        @media (min-width: 768px) {
+            .qty-control-col {
+                width: 25%;
+                margin-bottom: 0;
+            }
+        }
+
+        .qty-buttons {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .qty-btn {
+            padding: 6px 12px;
+            border: 1px solid #d1d5db;
+            background: white;
+            color: #6b7280;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.875rem;
+        }
+
+        .qty-btn:hover {
+            border-color: #111827;
+            color: #111827;
+        }
+
+        .qty-number {
+            font-weight: 700;
+            color: #111827;
+        }
+
+        .total-col {
+            flex: 0 0 auto;
+            text-align: right;
+            margin-bottom: 12px;
+        }
+
+        @media (min-width: 768px) {
+            .total-col {
+                width: 16.666667%;
+                margin-bottom: 0;
+            }
+        }
+
+        .item-total {
+            font-weight: 700;
+            margin: 0;
+            color: #111827;
+        }
+
+        .delete-col {
+            flex: 0 0 auto;
+            text-align: right;
+        }
+
+        @media (min-width: 768px) {
+            .delete-col {
+                width: 8.333333%;
+            }
+        }
+
+        .delete-btn {
+            padding: 6px 12px;
+            border: 1px solid #ef4444;
+            background: white;
+            color: #ef4444;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.875rem;
+        }
+
+        .delete-btn:hover {
+            background: #ef4444;
+            color: white;
+        }
+
+        
+        .empty-message {
+            background: white;
+            border: none;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            padding: 40px 20px;
+            text-align: center;
+            margin-bottom: 32px;
+            display: none;
+        }
+
+        .empty-icon {
+            font-size: 4rem;
+            color: #9ca3af;
+        }
+
+        .empty-title {
+            margin-top: 16px;
+            margin-bottom: 8px;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #111827;
+        }
+
+        .empty-text {
+            color: #6b7280;
+            margin-bottom: 16px;
+        }
+
+        .shop-btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #111827;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            transition: background 0.2s;
+        }
+
+        .shop-btn:hover {
+            background: #1f2937;
+            color: white;
+        }
+
+        
+        .summary-card {
+            background: white;
+            border: none;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .summary-body {
+            padding: 16px;
+        }
+
+        .summary-heading {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: #111827;
+        }
+
+        .summary-line {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .summary-label {
+            color: #6b7280;
+        }
+
+        .summary-amount {
+            font-weight: 600;
+            color: #111827;
+        }
+
+        .free-shipping {
+            color: #10b981;
+            font-weight: 600;
+        }
+
+        .divider {
+            border: none;
+            border-top: 1px solid #e5e7eb;
+            margin: 16px 0;
+        }
+
+        .total-line {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+
+        .total-label {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #111827;
+        }
+
+        .total-value {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #111827;
+        }
+
+        .checkout-button {
+            width: 100%;
+            padding: 12px;
+            background: #111827;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s;
+            margin-bottom: 12px;
+        }
+
+        .checkout-button:hover {
+            background: #1f2937;
+        }
+
+        .checkout-button:disabled {
+            background: #9ca3af;
+            cursor: not-allowed;
+        }
+
+        .continue-button {
+            width: 100%;
+            padding: 10px;
+            background: white;
+            color: #6b7280;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .continue-button:hover {
+            border-color: #111827;
+            color: #111827;
+        }
+
+        
+        .bottom-footer {
+            padding: 64px 0;
+            color: #d1d5db;
+            background: #15142B;
+        }
+
+        .footer-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .footer-title {
+            color: white;
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .footer-description {
+            color: #9ca3af;
+            line-height: 1.6;
+        }
+
+        .footer-menu {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-menu li {
+            margin-bottom: 8px;
+        }
+
+        .footer-menu a {
+            color: #9ca3af;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .footer-menu a:hover {
+            color: white;
+        }
+
+        .social-links {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .copyright-text {
+            text-align: center;
+            color: #6b7280;
+            font-size: 0.875rem;
+            margin-top: 40px;
+        }
+
+        
+        @media (max-width: 767px) {
+            .cart-heading {
+                font-size: 1.5rem;
+            }
+
+            .item-row {
+                display: block;
+            }
+
+            .item-img-col,
+            .item-info-col,
+            .qty-control-col,
+            .total-col,
+            .delete-col {
+                width: 100%;
+                max-width: 100%;
+                text-align: left;
+            }
+
+            .delete-col {
+                text-align: right;
+            }
+        }
+    </style>
 </head>
 
-<body class="bg-gray-50 font-sans">
+<body>
 
-
-<header class="fixed top-3 left-1/2 -translate-x-1/2 w-[92%] rounded-2xl bg-black/40 backdrop-blur-lg z-50">
-  <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-    <div class="flex items-center gap-3">
-      <a href="home.html" class="flex items-center gap-3">
+<header class="main-header">
+  <div class="nav-container">
+    <div class="logo-area">
+      <a href="home.html" style="display: flex; align-items: center; gap: 12px;">
         <img src="https://uploads.onecompiler.io/445s8tvxn/445qaqqbh/ChatGPT_Image_Nov_22__2025__03_10_11_PM-removebg-preview%20(1)%201%20(1).png" 
-             alt="FitGear Pro Logo" class="h-30 w-auto object-contain">
+             alt="FitGear Pro Logo" class="brand-logo">
       </a>
     </div>
 
-    <nav class="hidden md:flex items-center gap-10 text-gray-200">
-      <a href="home.html" class="hover:text-white transition">Home</a>
-      <a href="categories.html" class="hover:text-white transition">Categories</a>
-      <a href="topsellers.html" class="hover:text-white transition">Top Sellers</a>
+    <nav class="menu-nav">
+      <a href="home.html" class="menu-link">Home</a>
+      <a href="categories.html" class="menu-link">Categories</a>
+      <a href="topsellers.html" class="menu-link">Top Sellers</a>
     </nav>
 
-    <div class="flex items-center gap-6 text-gray-200">
-      <a href="login.html" class="hover:text-white transition">
+    <div class="top-icons">
+      <a href="login.html" class="icon-btn">
         <i class="bi bi-person-fill text-xl"></i>
       </a>
 
-      <a href="cart.html" class="hover:text-white transition relative">
+      <a href="cart.html" class="icon-btn">
         <i class="bi bi-cart-fill text-xl"></i>
-        <span id="cart-count" class="absolute -top-2 -right-2 bg-red-500 text-white rounded-full text-xs w-5 h-5 flex items-center justify-center hidden">0</span>
+        <span id="cart-count" class="item-count hidden">0</span>
       </a>
     </div>
   </div>
 </header>
 
+<div class="content-wrapper">
+    <h2 class="cart-heading">Shopping Cart</h2>
 
-<div class="pt-32 px-6 sm:px-8 lg:px-16 pb-16">
-    <h2 class="text-3xl font-bold mb-8">Shopping Cart</h2>
-
-
-    <div id="cart-items" class="mb-8">
+    <div id="cart-items" class="cart-items-list">
   
     </div>
     
-    
-    <div id="empty-cart" class="card border-0 shadow-sm p-5 text-center mb-8" style="display: none;">
-        <i class="bi bi-cart-x text-gray-400" style="font-size: 4rem;"></i>
-        <h3 class="mt-4 mb-2">Your cart is empty</h3>
-        <p class="text-gray-600 mb-4">Add some products to get started!</p>
-        <a href="categories.html" class="btn btn-dark px-5 py-2">Continue Shopping</a>
+    <div id="empty-cart" class="empty-message">
+        <i class="bi bi-cart-x empty-icon"></i>
+        <h3 class="empty-title">Your cart is empty</h3>
+        <p class="empty-text">Add some products to get started!</p>
+        <a href="categories.html" class="shop-btn">Continue Shopping</a>
     </div>
 
-
-    <div class="card border-0 shadow-sm">
-        <div class="card-body p-4">
-            <h3 class="text-xl font-bold mb-4">Order Summary</h3>
+    <div class="summary-card">
+        <div class="summary-body">
+            <h3 class="summary-heading">Order Summary</h3>
             
-            <div class="d-flex justify-content-between mb-3">
-                <span class="text-gray-600">Subtotal</span>
-                <span id="subtotal" class="font-semibold">$0.00</span>
+            <div class="summary-line">
+                <span class="summary-label">Subtotal</span>
+                <span id="subtotal" class="summary-amount">$0.00</span>
             </div>
             
-            <div class="d-flex justify-content-between mb-3">
-                <span class="text-gray-600">Shipping</span>
-                <span class="text-success font-semibold">Free</span>
+            <div class="summary-line">
+                <span class="summary-label">Shipping</span>
+                <span class="free-shipping">Free</span>
             </div>
             
-            <div class="d-flex justify-content-between mb-4">
-                <span class="text-gray-600">Tax (10%)</span>
-                <span id="tax" class="font-semibold">$0.00</span>
+            <div class="summary-line">
+                <span class="summary-label">Tax (10%)</span>
+                <span id="tax" class="summary-amount">$0.00</span>
             </div>
             
-            <hr class="my-4" />
+            <div class="divider"></div>
             
-            <div class="d-flex justify-content-between mb-4">
-                <span class="text-xl font-bold">Total</span>
-                <span id="final-total" class="text-xl font-bold">$0.00</span>
+            <div class="total-line">
+                <span class="total-label">Total</span>
+                <span id="final-total" class="total-value">$0.00</span>
             </div>
             
-            <button id="checkout-btn" class="btn btn-dark w-100 py-3 mb-3">
+            <button id="checkout-btn" class="checkout-button">
                 <i class="bi bi-lock-fill me-2"></i>Proceed to Checkout
             </button>
             
-            <button class="btn btn-outline-secondary w-100 py-2" id="continue-shopping-btn">
+            <button class="continue-button" id="continue-shopping-btn">
                 <i class="bi bi-arrow-left me-2"></i>Continue Shopping
             </button>
         </div>
     </div>
 </div>
 
-
-<footer class="py-16 text-gray-300" style="background-color:#15142B;">
-  <div class="max-w-7xl mx-auto px-6">
+<footer class="bottom-footer">
+  <div class="footer-container">
     <div class="row">
       <div class="col-md-6 col-lg-3 mb-4">
-        <h3 class="text-white text-lg font-semibold mb-4">About FitGear Pro</h3>
-        <p class="text-gray-400 leading-relaxed">
+        <h3 class="footer-title">About FitGear Pro</h3>
+        <p class="footer-description">
           Your one-stop shop for premium fitness and sports equipment.
         </p>
       </div>
 
       <div class="col-md-6 col-lg-3 mb-4">
-        <h3 class="text-white text-lg font-semibold mb-4">Quick Links</h3>
-        <ul class="space-y-2 text-gray-400">
-          <li><a href="#" class="hover:text-white">About Us</a></li>
-          <li><a href="#" class="hover:text-white">Contact</a></li>
-          <li><a href="#" class="hover:text-white">Shipping Info</a></li>
-          <li><a href="#" class="hover:text-white">Returns</a></li>
+        <h3 class="footer-title">Quick Links</h3>
+        <ul class="footer-menu">
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">Shipping Info</a></li>
+          <li><a href="#">Returns</a></li>
         </ul>
       </div>
 
       <div class="col-md-6 col-lg-3 mb-4">
-        <h3 class="text-white text-lg font-semibold mb-4">Contact Us</h3>
-        <ul class="space-y-2 text-gray-400">
+        <h3 class="footer-title">Contact Us</h3>
+        <ul class="footer-menu">
           <li>1-800-FITGEAR</li>
           <li>support@fitgearpro.com</li>
           <li>123 Fitness Ave, CA</li>
@@ -128,8 +656,8 @@
       </div>
 
       <div class="col-md-6 col-lg-3 mb-4">
-        <h3 class="text-white text-lg font-semibold mb-4">Follow Us</h3>
-        <div class="flex items-center space-x-4">
+        <h3 class="footer-title">Follow Us</h3>
+        <div class="social-links">
           <span>Instagram</span>
           <span>Twitter</span>
           <span>Facebook</span>
@@ -137,28 +665,25 @@
       </div>
     </div>
 
-    <div class="text-center text-gray-500 text-sm mt-10">
+    <div class="copyright-text">
       © 2025 FitGear Pro. All rights reserved.
     </div>
   </div>
 </footer>
 
 <script>
-
 (function() {
 
   function getCart() {
     return JSON.parse(localStorage.getItem('cart') || '[]');
   }
 
-  
   function saveCart(cart) {
     localStorage.setItem('cart', JSON.stringify(cart));
     updateCartCount();
     renderCart();
   }
 
-  
   function updateCartCount() {
     const cart = getCart();
     const count = cart.reduce((sum, item) => sum + item.quantity, 0);
@@ -172,7 +697,6 @@
     }
   }
 
-  
   function calculateTotals() {
     const cart = getCart();
     const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
@@ -184,7 +708,6 @@
     document.getElementById('final-total').textContent = `$${total.toFixed(2)}`;
   }
 
-
   function updateQuantity(productId, change) {
     const cart = getCart();
     const item = cart.find(i => i.id === productId);
@@ -193,7 +716,6 @@
       item.quantity += change;
       
       if (item.quantity <= 0) {
-      
         const updatedCart = cart.filter(i => i.id !== productId);
         saveCart(updatedCart);
       } else {
@@ -202,14 +724,12 @@
     }
   }
 
-
   function removeFromCart(productId) {
     let cart = getCart();
     cart = cart.filter(item => item.id !== productId);
     saveCart(cart);
   }
 
-  
   function renderCart() {
     const cart = getCart();
     const cartItemsContainer = document.getElementById('cart-items');
@@ -227,33 +747,33 @@
     document.getElementById('checkout-btn').disabled = false;
 
     cartItemsContainer.innerHTML = cart.map(item => `
-      <div class="card border-0 shadow-sm mb-4" data-item-id="${item.id}">
-        <div class="card-body p-4">
-          <div class="row align-items-center">
-            <div class="col-md-2 mb-3 mb-md-0">
-              <img src="${item.image}" alt="${item.name}" class="img-fluid rounded" style="height: 100px; width: 100%; object-fit: cover;">
+      <div class="item-card" data-item-id="${item.id}">
+        <div class="item-body">
+          <div class="item-row">
+            <div class="item-img-col">
+              <img src="${item.image}" alt="${item.name}" class="product-img">
             </div>
-            <div class="col-md-4 mb-3 mb-md-0">
-              <span class="badge bg-light text-dark mb-2">${item.category}</span>
-              <h5 class="font-bold mb-1">${item.name}</h5>
-              <p class="text-gray-600 mb-0">${item.price.toFixed(2)}</p>
+            <div class="item-info-col">
+              <span class="category-badge">${item.category}</span>
+              <h5 class="item-title">${item.name}</h5>
+              <p class="item-price-text">${item.price.toFixed(2)}</p>
             </div>
-            <div class="col-md-3 mb-3 mb-md-0">
-              <div class="d-flex align-items-center gap-3">
-                <button class="btn btn-sm btn-outline-secondary qty-decrease" data-id="${item.id}">
+            <div class="qty-control-col">
+              <div class="qty-buttons">
+                <button class="qty-btn qty-decrease" data-id="${item.id}">
                   <i class="bi bi-dash"></i>
                 </button>
-                <span class="fw-bold">${item.quantity}</span>
-                <button class="btn btn-sm btn-outline-secondary qty-increase" data-id="${item.id}">
+                <span class="qty-number">${item.quantity}</span>
+                <button class="qty-btn qty-increase" data-id="${item.id}">
                   <i class="bi bi-plus"></i>
                 </button>
               </div>
             </div>
-            <div class="col-md-2 mb-3 mb-md-0 text-md-end">
-              <p class="fw-bold mb-0">${(item.price * item.quantity).toFixed(2)}</p>
+            <div class="total-col">
+              <p class="item-total">${(item.price * item.quantity).toFixed(2)}</p>
             </div>
-            <div class="col-md-1 text-md-end">
-              <button class="btn btn-sm btn-outline-danger item-remove" data-id="${item.id}">
+            <div class="delete-col">
+              <button class="delete-btn item-remove" data-id="${item.id}">
                 <i class="bi bi-trash"></i>
               </button>
             </div>
@@ -262,7 +782,6 @@
       </div>
     `).join('');
 
-    
     document.querySelectorAll('.qty-decrease').forEach(btn => {
       btn.addEventListener('click', function() {
         updateQuantity(this.dataset.id, -1);
@@ -284,7 +803,6 @@
     calculateTotals();
   }
 
-
   window.handleQuantityChange = function(productId, change) {
     updateQuantity(productId, change);
   };
@@ -293,7 +811,6 @@
     removeFromCart(productId);
   };
 
-  
   window.proceedToCheckout = function() {
     const cart = getCart();
     
@@ -302,20 +819,16 @@
       return;
     }
     
-  
     window.location.href = 'payment.html';
   };
 
-  
   window.continueShopping = function() {
     window.location.href = 'categories.html';
   };
 
-  
   document.addEventListener('DOMContentLoaded', function() {
     updateCartCount();
     renderCart();
-    
     
     document.getElementById('checkout-btn').addEventListener('click', function() {
       const cart = getCart();
@@ -325,7 +838,6 @@
         return;
       }
       
-    
       window.location.href = 'payment.html';
     });
     

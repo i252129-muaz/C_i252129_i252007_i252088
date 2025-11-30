@@ -6,124 +6,485 @@
   <title>FitGear Pro Shop</title>
 
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
   <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    
+    body {
+      margin: 0;
+      padding: 0;
+      background: white;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    .top-header {
+      position: fixed;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 92%;
+      border-radius: 16px;
+      background: rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(12px);
+      z-index: 1000;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .header-content {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo-section {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .site-logo {
+      height: 120px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .nav-menu {
+      display: none;
+      align-items: center;
+      gap: 40px;
+      color: #d1d5db;
+    }
+
+    @media (min-width: 768px) {
+      .nav-menu {
+        display: flex;
+      }
+    }
+
+    .nav-link {
+      color: #d1d5db;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-link:hover {
+      color: white;
+    }
+
+    .nav-link.active {
+      color: white;
+    }
+
+    .header-icons {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      color: #d1d5db;
+    }
+
+    .icon-link {
+      color: #d1d5db;
+      text-decoration: none;
+      transition: color 0.2s;
+      position: relative;
+    }
+
+    .icon-link:hover {
+      color: white;
+    }
+
+    .cart-badge {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      background: #ef4444;
+      color: white;
+      border-radius: 50%;
+      font-size: 0.75rem;
+      width: 20px;
+      height: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cart-badge.hidden {
+      display: none;
+    }
+
+        .main-content {
+      padding-top: 128px;
+      padding-left: 24px;
+      padding-right: 24px;
+    }
+
+    @media (min-width: 1024px) {
+      .main-content {
+        padding-left: 64px;
+        padding-right: 64px;
+      }
+    }
+
+    .page-heading {
+      font-size: 1.875rem;
+      font-weight: 700;
+      margin-bottom: 32px;
+      color: #111827;
+    }
+
+    
+    .category-grid {
+      margin-bottom: 64px;
+    }
+
+    .category-box {
+      position: relative;
+      height: 192px;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      background-size: cover;
+      background-position: center;
+      transform: translateY(0);
+      transition: transform 0.2s;
+      cursor: pointer;
+    }
+
+    .category-box:hover {
+      transform: translateY(-4px);
+    }
+
+    .category-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.2));
+    }
+
+    .category-info {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      padding: 16px;
+      color: white;
+    }
+
+    .category-name {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    
+    .products-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .section-title {
+      font-size: 1.875rem;
+      font-weight: 700;
+      margin: 0;
+      color: #111827;
+    }
+
+    .product-count {
+      background: #3b82f6;
+      color: white;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 1rem;
+    }
+
+
+    .products-grid {
+      margin-bottom: 64px;
+    }
+
+    .product-card {
+      height: 100%;
+      border: none;
+      border-radius: 8px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      transform: translateY(0);
+      transition: transform 0.2s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .product-image-box {
+      height: 350px;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .product-details {
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+      background-color: #EFEFEF;
+    }
+
+    .product-category {
+      font-size: 1rem;
+      font-weight: 500;
+      color: #6b7280;
+      margin-bottom: 8px;
+    }
+
+    .product-name {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: #111827;
+    }
+
+    .product-description {
+      color: #6b7280;
+      margin-bottom: 16px;
+      font-size: 0.875rem;
+      line-height: 1.5;
+    }
+
+    .product-price {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 16px;
+    }
+
+    .add-to-cart {
+      width: 100%;
+      padding: 12px;
+      background: #111827;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-top: auto;
+    }
+
+    .add-to-cart:hover {
+      background: #1f2937;
+    }
+
+    .add-to-cart.added {
+      background: #10b981;
+    }
+
+
+    .site-footer {
+      padding: 64px 0;
+      color: #d1d5db;
+      background: #15142B;
+    }
+
+    .footer-wrapper {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .footer-heading {
+      color: white;
+      font-size: 1.125rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .footer-text {
+      color: #9ca3af;
+      line-height: 1.6;
+    }
+
+    .footer-links {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .footer-links li {
+      margin-bottom: 8px;
+    }
+
+    .footer-links a {
+      color: #9ca3af;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover {
+      color: white;
+    }
+
+    .social-section {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .copyright-info {
+      text-align: center;
+      color: #6b7280;
+      font-size: 0.875rem;
+      margin-top: 40px;
+    }
+
+    
+    @media (max-width: 767px) {
+      .page-heading {
+        font-size: 1.5rem;
+      }
+
+      .section-title {
+        font-size: 1.5rem;
+      }
+
+      .product-count {
+        font-size: 0.875rem;
+        padding: 6px 12px;
+      }
+
+      .category-box {
+        height: 160px;
+      }
+
+      .product-image-box {
+        height: 250px;
+      }
+
+      .product-name {
+        font-size: 1.25rem;
+      }
+    }
+  </style>
 </head>
 
-<body class="bg-white font-sans">
+<body>
 
-<header class="fixed top-3 left-1/2 -translate-x-1/2 w-[92%] rounded-2xl bg-black/40 backdrop-blur-lg z-50">
-  <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-    <div class="flex items-center gap-3">
-      <a href="home.html" class="flex items-center gap-3">
+<header class="top-header">
+  <div class="header-content">
+    <div class="logo-section">
+      <a href="home.html" style="display: flex; align-items: center; gap: 12px;">
         <img src="https://uploads.onecompiler.io/445s8tvxn/445qaqqbh/ChatGPT_Image_Nov_22__2025__03_10_11_PM-removebg-preview%20(1)%201%20(1).png" 
-             alt="FitGear Pro Logo" class="h-30 w-auto object-contain">
+             alt="FitGear Pro Logo" class="site-logo">
       </a>
     </div>
 
-    <nav class="hidden md:flex items-center gap-10 text-gray-200">
-      <a href="home.html" class="hover:text-white transition">Home</a>
-      <a href="categories.html" class="text-white hover:text-white transition">Categories</a>
-      <a href="topsellers.html" class="hover:text-white transition">Top Sellers</a>
+    <nav class="nav-menu">
+      <a href="home.html" class="nav-link">Home</a>
+      <a href="categories.html" class="nav-link active">Categories</a>
+      <a href="topsellers.html" class="nav-link">Top Sellers</a>
     </nav>
 
-    <div class="flex items-center gap-6 text-gray-200">
-      <a href="login.html" class="hover:text-white transition">
+    <div class="header-icons">
+      <a href="login.html" class="icon-link">
         <i class="bi bi-person-fill text-xl"></i>
       </a>
 
-      <a href="cart.html" class="hover:text-white transition relative">
+      <a href="cart.html" class="icon-link">
         <i class="bi bi-cart-fill text-xl"></i>
-        <span id="cart-count" class="absolute -top-2 -right-2 bg-red-500 text-white rounded-full text-xs w-5 h-5 flex items-center justify-center hidden">0</span>
+        <span id="cart-count" class="cart-badge hidden">0</span>
       </a>
     </div>
   </div>
 </header>
 
-
-<div class="pt-32 px-6 sm:px-8 lg:px-16">
-  <h2 class="text-3xl font-bold mb-8">Shop by Category</h2>
+<div class="main-content">
+  <h2 class="page-heading">Shop by Category</h2>
   
-  
-  <div class="row g-4 mb-16">
+  <div class="row g-4 category-grid">
     <div class="col-md-4">
-      <div class="relative h-48 rounded-xl overflow-hidden shadow-lg bg-cover bg-center transform transition hover:-translate-y-1 cursor-pointer"
+      <div class="category-box"
            style="background-image:url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080');">
-        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-black/20"></div>
-        <div class="absolute bottom-0 left-0 p-4 text-white">
-          <h3 class="text-xl font-semibold">Strength Training</h3>
+        <div class="category-overlay"></div>
+        <div class="category-info">
+          <h3 class="category-name">Strength Training</h3>
         </div>
       </div>
     </div>
 
     <div class="col-md-4">
-      <div class="relative h-48 rounded-xl overflow-hidden shadow-lg bg-cover bg-center transform transition hover:-translate-y-1 cursor-pointer"
+      <div class="category-box"
            style="background-image:url('https://images.unsplash.com/photo-1746796751590-a8c0f15d4900?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080');">
-        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-black/20"></div>
-        <div class="absolute bottom-0 left-0 p-4 text-white">
-          <h3 class="text-xl font-semibold">Yoga & Pilates</h3>
+        <div class="category-overlay"></div>
+        <div class="category-info">
+          <h3 class="category-name">Yoga & Pilates</h3>
         </div>
       </div>
     </div>
 
     <div class="col-md-4">
-      <div class="relative h-48 rounded-xl overflow-hidden shadow-lg bg-cover bg-center transform transition hover:-translate-y-1 cursor-pointer"
+      <div class="category-box"
            style="background-image:url('https://images.unsplash.com/photo-1739132268718-53d64165d29a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080');">
-        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-black/20"></div>
-        <div class="absolute bottom-0 left-0 p-4 text-white">
-          <h3 class="text-xl font-semibold">Footwear</h3>
+        <div class="category-overlay"></div>
+        <div class="category-info">
+          <h3 class="category-name">Footwear</h3>
         </div>
       </div>
     </div>
 
     <div class="col-md-4">
-      <div class="relative h-48 rounded-xl overflow-hidden shadow-lg bg-cover bg-center transform transition hover:-translate-y-1 cursor-pointer"
+      <div class="category-box"
            style="background-image:url('https://images.unsplash.com/photo-1704650311540-e3b58fa6dc74?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080');">
-        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-black/20"></div>
-        <div class="absolute bottom-0 left-0 p-4 text-white">
-          <h3 class="text-xl font-semibold">Nutrition</h3>
+        <div class="category-overlay"></div>
+        <div class="category-info">
+          <h3 class="category-name">Nutrition</h3>
         </div>
       </div>
     </div>
 
     <div class="col-md-4">
-      <div class="relative h-48 rounded-xl overflow-hidden shadow-lg bg-cover bg-center transform transition hover:-translate-y-1 cursor-pointer"
+      <div class="category-box"
            style="background-image:url('https://images.unsplash.com/photo-1723691074669-3ef7e3673213?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=1080');">
-        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-black/20"></div>
-        <div class="absolute bottom-0 left-0 p-4 text-white">
-          <h3 class="text-xl font-semibold">Cycling</h3>
+        <div class="category-overlay"></div>
+        <div class="category-info">
+          <h3 class="category-name">Cycling</h3>
         </div>
       </div>
     </div>
 
     <div class="col-md-4">
-      <div class="relative h-48 rounded-xl overflow-hidden shadow-lg bg-cover bg-center transform transition hover:-translate-y-1 cursor-pointer"
+      <div class="category-box"
            style="background-image:url('https://images.unsplash.com/photo-1600123075504-a3a8c01d78a3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=1080');">
-        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-black/20"></div>
-        <div class="absolute bottom-0 left-0 p-4 text-white">
-          <h3 class="text-xl font-semibold">Team Sports</h3>
+        <div class="category-overlay"></div>
+        <div class="category-info">
+          <h3 class="category-name">Team Sports</h3>
         </div>
       </div>
     </div>
   </div>
 
-  <div class="d-flex justify-content-between align-items-center mb-6">
-    <h2 class="text-3xl font-bold mb-0">All Products</h2>
-    <span class="badge bg-primary fs-6">8 products found</span>
+  <div class="products-header">
+    <h2 class="section-title">All Products</h2>
+    <span class="product-count">8 products found</span>
   </div>
 
-  
-  <div class="row g-5 mb-16">
+  <div class="row g-5 products-grid">
     <div class="col-md-6">
-      <div class="card h-100 border-0 shadow-lg">
-        <div class="bg-cover bg-center" style="background-image:url('https://images.unsplash.com/photo-1746796751590-a8c0f15d4900?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080'); height: 350px;"></div>
-        <div class="card-body d-flex flex-column" style="background-color: #EFEFEF;">
-          <h5 class="text-lg font-medium text-gray-700 mb-2">Yoga & Pilates</h5>
-          <h3 class="text-2xl font-bold mb-3">Premium Yoga Mat</h3>
-          <p class="card-text text-muted mb-4">Non-slip, eco-friendly yoga mat with superior cushioning</p>
-          <p class="text-2xl font-bold mb-4">$49.99</p>
-          <button class="btn btn-dark w-100 py-3 add-to-cart-btn" 
+      <div class="card product-card">
+        <div class="product-image-box" style="background-image:url('https://images.unsplash.com/photo-1746796751590-a8c0f15d4900?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080');"></div>
+        <div class="product-details">
+          <h5 class="product-category">Yoga & Pilates</h5>
+          <h3 class="product-name">Premium Yoga Mat</h3>
+          <p class="product-description">Non-slip, eco-friendly yoga mat with superior cushioning</p>
+          <p class="product-price">$49.99</p>
+          <button class="add-to-cart" 
                   data-id="1"
                   data-name="Premium Yoga Mat"
                   data-price="49.99"
@@ -136,14 +497,14 @@
     </div>
 
     <div class="col-md-6">
-      <div class="card h-100 border-0 shadow-lg">
-        <div class="bg-cover bg-center" style="background-image:url('https://images.unsplash.com/photo-1739132268718-53d64165d29a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080'); height: 350px;"></div>
-        <div class="card-body d-flex flex-column" style="background-color: #EFEFEF;">
-          <h5 class="text-lg font-medium text-gray-700 mb-2">Footwear</h5>
-          <h3 class="text-2xl font-bold mb-3">Pro Running Shoes</h3>
-          <p class="card-text text-muted mb-4">Lightweight running shoes with responsive cushioning</p>
-          <p class="text-2xl font-bold mb-4">$129.99</p>
-          <button class="btn btn-dark w-100 py-3 add-to-cart-btn"
+      <div class="card product-card">
+        <div class="product-image-box" style="background-image:url('https://images.unsplash.com/photo-1739132268718-53d64165d29a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080');"></div>
+        <div class="product-details">
+          <h5 class="product-category">Footwear</h5>
+          <h3 class="product-name">Pro Running Shoes</h3>
+          <p class="product-description">Lightweight running shoes with responsive cushioning</p>
+          <p class="product-price">$129.99</p>
+          <button class="add-to-cart"
                   data-id="2"
                   data-name="Pro Running Shoes"
                   data-price="129.99"
@@ -156,14 +517,14 @@
     </div>
 
     <div class="col-md-6">
-      <div class="card h-100 border-0 shadow-lg">
-        <div class="bg-cover bg-center" style="background-image:url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080'); height: 350px;"></div>
-        <div class="card-body d-flex flex-column" style="background-color: #EFEFEF;">
-          <h5 class="text-lg font-medium text-gray-700 mb-2">Strength Training</h5>
-          <h3 class="text-2xl font-bold mb-3">Adjustable Dumbbell Set</h3>
-          <p class="card-text text-muted mb-4">Space-saving adjustable dumbbells from 5-52.5 lbs</p>
-          <p class="text-2xl font-bold mb-4">$299.99</p>
-          <button class="btn btn-dark w-100 py-3 add-to-cart-btn"
+      <div class="card product-card">
+        <div class="product-image-box" style="background-image:url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080');"></div>
+        <div class="product-details">
+          <h5 class="product-category">Strength Training</h5>
+          <h3 class="product-name">Adjustable Dumbbell Set</h3>
+          <p class="product-description">Space-saving adjustable dumbbells from 5-52.5 lbs</p>
+          <p class="product-price">$299.99</p>
+          <button class="add-to-cart"
                   data-id="3"
                   data-name="Adjustable Dumbbell Set"
                   data-price="299.99"
@@ -176,14 +537,14 @@
     </div>
 
     <div class="col-md-6">
-      <div class="card h-100 border-0 shadow-lg">
-        <div class="bg-cover bg-center" style="background-image:url('https://images.unsplash.com/photo-1704650311540-e3b58fa6dc74?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080'); height: 350px;"></div>
-        <div class="card-body d-flex flex-column" style="background-color: #EFEFEF;">
-          <h5 class="text-lg font-medium text-gray-700 mb-2">Nutrition</h5>
-          <h3 class="text-2xl font-bold mb-3">Whey Protein Powder</h3>
-          <p class="card-text text-muted mb-4">100% pure whey protein isolate, 25g protein per serving</p>
-          <p class="text-2xl font-bold mb-4">$59.99</p>
-          <button class="btn btn-dark w-100 py-3 add-to-cart-btn"
+      <div class="card product-card">
+        <div class="product-image-box" style="background-image:url('https://images.unsplash.com/photo-1704650311540-e3b58fa6dc74?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080');"></div>
+        <div class="product-details">
+          <h5 class="product-category">Nutrition</h5>
+          <h3 class="product-name">Whey Protein Powder</h3>
+          <p class="product-description">100% pure whey protein isolate, 25g protein per serving</p>
+          <p class="product-price">$59.99</p>
+          <button class="add-to-cart"
                   data-id="4"
                   data-name="Whey Protein Powder"
                   data-price="59.99"
@@ -196,14 +557,14 @@
     </div>
 
     <div class="col-md-6">
-      <div class="card h-100 border-0 shadow-lg">
-        <div class="bg-cover bg-center" style="background-image:url('https://images.unsplash.com/photo-1600123075504-a3a8c01d78a3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080'); height: 350px;"></div>
-        <div class="card-body d-flex flex-column" style="background-color: #EFEFEF;">
-          <h5 class="text-lg font-medium text-gray-700 mb-2">Team Sports</h5>
-          <h3 class="text-2xl font-bold mb-3">Basketball Official Size</h3>
-          <p class="card-text text-muted mb-4">Official size basketball with superior grip</p>
-          <p class="text-2xl font-bold mb-4">$34.99</p>
-          <button class="btn btn-dark w-100 py-3 add-to-cart-btn"
+      <div class="card product-card">
+        <div class="product-image-box" style="background-image:url('https://images.unsplash.com/photo-1600123075504-a3a8c01d78a3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080');"></div>
+        <div class="product-details">
+          <h5 class="product-category">Team Sports</h5>
+          <h3 class="product-name">Basketball Official Size</h3>
+          <p class="product-description">Official size basketball with superior grip</p>
+          <p class="product-price">$34.99</p>
+          <button class="add-to-cart"
                   data-id="5"
                   data-name="Basketball Official Size"
                   data-price="34.99"
@@ -216,14 +577,14 @@
     </div>
 
     <div class="col-md-6">
-      <div class="card h-100 border-0 shadow-lg">
-        <div class="bg-cover bg-center" style="background-image:url('https://images.unsplash.com/photo-1665860455418-017fa50d29bc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080'); height: 350px;"></div>
-        <div class="card-body d-flex flex-column" style="background-color: #EFEFEF;">
-          <h5 class="text-lg font-medium text-gray-700 mb-2">Technology</h5>
-          <h3 class="text-2xl font-bold mb-3">Fitness Smartwatch</h3>
-          <p class="card-text text-muted mb-4">Track your workouts, heart rate, and calories burned</p>
-          <p class="text-2xl font-bold mb-4">$249.99</p>
-          <button class="btn btn-dark w-100 py-3 add-to-cart-btn"
+      <div class="card product-card">
+        <div class="product-image-box" style="background-image:url('https://images.unsplash.com/photo-1665860455418-017fa50d29bc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080');"></div>
+        <div class="product-details">
+          <h5 class="product-category">Technology</h5>
+          <h3 class="product-name">Fitness Smartwatch</h3>
+          <p class="product-description">Track your workouts, heart rate, and calories burned</p>
+          <p class="product-price">$249.99</p>
+          <button class="add-to-cart"
                   data-id="6"
                   data-name="Fitness Smartwatch"
                   data-price="249.99"
@@ -236,14 +597,14 @@
     </div>
 
     <div class="col-md-6">
-      <div class="card h-100 border-0 shadow-lg">
-        <div class="bg-cover bg-center" style="background-image:url('https://images.unsplash.com/photo-1632077804406-188472f1a810?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=1080'); height: 350px;"></div>
-        <div class="card-body d-flex flex-column" style="background-color: #EFEFEF;">
-          <h5 class="text-lg font-medium text-gray-700 mb-2">Strength Training</h5>
-          <h3 class="text-2xl font-bold mb-3">Resistance Bands Set</h3>
-          <p class="card-text text-muted mb-4">5 resistance levels for full-body workouts</p>
-          <p class="text-2xl font-bold mb-4">$24.99</p>
-          <button class="btn btn-dark w-100 py-3 add-to-cart-btn"
+      <div class="card product-card">
+        <div class="product-image-box" style="background-image:url('https://images.unsplash.com/photo-1632077804406-188472f1a810?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=1080');"></div>
+        <div class="product-details">
+          <h5 class="product-category">Strength Training</h5>
+          <h3 class="product-name">Resistance Bands Set</h3>
+          <p class="product-description">5 resistance levels for full-body workouts</p>
+          <p class="product-price">$24.99</p>
+          <button class="add-to-cart"
                   data-id="7"
                   data-name="Resistance Bands Set"
                   data-price="24.99"
@@ -256,14 +617,14 @@
     </div>
 
     <div class="col-md-6">
-      <div class="card h-100 border-0 shadow-lg">
-        <div class="bg-cover bg-center" style="background-image:url('https://images.unsplash.com/photo-1723691074669-3ef7e3673213?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=1080'); height: 350px;"></div>
-        <div class="card-body d-flex flex-column" style="background-color: #EFEFEF;">
-          <h5 class="text-lg font-medium text-gray-700 mb-2">Cycling</h5>
-          <h3 class="text-2xl font-bold mb-3">Hybrid Bike</h3>
-          <p class="card-text text-muted mb-4">Versatile hybrid bike perfect for city and trail riding</p>
-          <p class="text-2xl font-bold mb-4">$549.99</p>
-          <button class="btn btn-dark w-100 py-3 add-to-cart-btn"
+      <div class="card product-card">
+        <div class="product-image-box" style="background-image:url('https://images.unsplash.com/photo-1723691074669-3ef7e3673213?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=1080');"></div>
+        <div class="product-details">
+          <h5 class="product-category">Cycling</h5>
+          <h3 class="product-name">Hybrid Bike</h3>
+          <p class="product-description">Versatile hybrid bike perfect for city and trail riding</p>
+          <p class="product-price">$549.99</p>
+          <button class="add-to-cart"
                   data-id="8"
                   data-name="Hybrid Bike"
                   data-price="549.99"
@@ -277,30 +638,29 @@
   </div>
 </div>
 
-
-<footer class="py-16 text-gray-300" style="background-color:#15142B;">
-  <div class="max-w-7xl mx-auto px-6">
+<footer class="site-footer">
+  <div class="footer-wrapper">
     <div class="row">
       <div class="col-md-6 col-lg-3 mb-4">
-        <h3 class="text-white text-lg font-semibold mb-4">About FitGear Pro</h3>
-        <p class="text-gray-400 leading-relaxed">
+        <h3 class="footer-heading">About FitGear Pro</h3>
+        <p class="footer-text">
           Your one-stop shop for premium fitness and sports equipment.
         </p>
       </div>
 
       <div class="col-md-6 col-lg-3 mb-4">
-        <h3 class="text-white text-lg font-semibold mb-4">Quick Links</h3>
-        <ul class="space-y-2 text-gray-400">
-          <li><a href="#" class="hover:text-white">About Us</a></li>
-          <li><a href="#" class="hover:text-white">Contact</a></li>
-          <li><a href="#" class="hover:text-white">Shipping Info</a></li>
-          <li><a href="#" class="hover:text-white">Returns</a></li>
+        <h3 class="footer-heading">Quick Links</h3>
+        <ul class="footer-links">
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">Shipping Info</a></li>
+          <li><a href="#">Returns</a></li>
         </ul>
       </div>
 
       <div class="col-md-6 col-lg-3 mb-4">
-        <h3 class="text-white text-lg font-semibold mb-4">Contact Us</h3>
-        <ul class="space-y-2 text-gray-400">
+        <h3 class="footer-heading">Contact Us</h3>
+        <ul class="footer-links">
           <li>1-800-FITGEAR</li>
           <li>support@fitgearpro.com</li>
           <li>123 Fitness Ave, CA</li>
@@ -308,8 +668,8 @@
       </div>
 
       <div class="col-md-6 col-lg-3 mb-4">
-        <h3 class="text-white text-lg font-semibold mb-4">Follow Us</h3>
-        <div class="flex items-center space-x-4">
+        <h3 class="footer-heading">Follow Us</h3>
+        <div class="social-section">
           <span>Instagram</span>
           <span>Twitter</span>
           <span>Facebook</span>
@@ -317,27 +677,23 @@
       </div>
     </div>
 
-    <div class="text-center text-gray-500 text-sm mt-10">
+    <div class="copyright-info">
       © 2025 FitGear Pro. All rights reserved.
     </div>
   </div>
 </footer>
 
 <script>
-
 (function() {
-  
   function getCart() {
     return JSON.parse(localStorage.getItem('cart') || '[]');
   }
-
 
   function saveCart(cart) {
     localStorage.setItem('cart', JSON.stringify(cart));
     updateCartCount();
   }
 
-  
   function updateCartCount() {
     const cart = getCart();
     const count = cart.reduce((sum, item) => sum + item.quantity, 0);
@@ -351,7 +707,6 @@
     }
   }
 
-  
   function addToCart(product) {
     const cart = getCart();
     const existing = cart.find(item => item.id === product.id);
@@ -365,12 +720,10 @@
     saveCart(cart);
   }
 
-
   document.addEventListener('DOMContentLoaded', function() {
     updateCartCount();
     
-    
-    document.querySelectorAll('.add-to-cart-btn').forEach(btn => {
+    document.querySelectorAll('.add-to-cart').forEach(btn => {
       btn.addEventListener('click', function() {
         const product = {
           id: this.dataset.id,
@@ -382,16 +735,13 @@
         
         addToCart(product);
         
-      
         const original = this.textContent;
         this.textContent = '✓ Added!';
-        this.classList.add('btn-success');
-        this.classList.remove('btn-dark');
+        this.classList.add('added');
         
         setTimeout(() => {
           this.textContent = original;
-          this.classList.remove('btn-success');
-          this.classList.add('btn-dark');
+          this.classList.remove('added');
         }, 1500);
       });
     });

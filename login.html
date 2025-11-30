@@ -6,52 +6,413 @@
   <title>Login / Sign Up - FitGear Pro</title>
   
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-  
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
   <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    
+    body {
+      margin: 0;
+      padding: 0;
+      background: white;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    
+    .top-nav {
+      position: fixed;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 92%;
+      border-radius: 16px;
+      background: rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(12px);
+      z-index: 1000;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .nav-wrapper {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      height: 120px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .main-menu {
+      display: none;
+      align-items: center;
+      gap: 40px;
+      color: #d1d5db;
+    }
+
+    @media (min-width: 768px) {
+      .main-menu {
+        display: flex;
+      }
+    }
+
+    .menu-item {
+      color: #d1d5db;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .menu-item:hover {
+      color: white;
+    }
+
+    .right-icons {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      color: #d1d5db;
+    }
+
+    .icon-btn {
+      color: #d1d5db;
+      text-decoration: none;
+      transition: color 0.2s;
+      position: relative;
+    }
+
+    .icon-btn:hover {
+      color: white;
+    }
+
+    .cart-number {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      background: #ef4444;
+      color: white;
+      border-radius: 50%;
+      font-size: 0.75rem;
+      width: 20px;
+      height: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cart-number.hidden {
+      display: none;
+    }
+
+  
+    .content-area {
+      padding-top: 128px;
+      padding-left: 24px;
+      padding-right: 24px;
+      padding-bottom: 64px;
+    }
+
+    .form-container {
+      max-width: 448px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+      padding: 32px;
+    }
+
+    .header-section {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .main-heading {
+      font-size: 1.875rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #111827;
+    }
+
+    .sub-text {
+      color: #6b7280;
+    }
+
+  
+    .tabs-wrapper {
+      margin-bottom: 24px;
+    }
+
+    .nav-tabs {
+      border: none;
+    }
+
+    .nav-tabs .nav-item {
+      flex: 1;
+    }
+
+    .nav-tabs .nav-link {
+      border: none;
+      border-bottom: 2px solid transparent;
+      color: #6b7280;
+      font-weight: 500;
+      padding: 12px 0;
+      text-align: center;
+      transition: all 0.2s;
+    }
+
+    .nav-tabs .nav-link:hover {
+      border-bottom-color: #d1d5db;
+      color: #111827;
+    }
+
+    .nav-tabs .nav-link.active {
+      border-bottom-color: #111827;
+      color: #111827;
+      background: transparent;
+    }
+
+  
+    .input-field {
+      margin-bottom: 16px;
+    }
+
+    .field-label {
+      display: block;
+      font-weight: 500;
+      margin-bottom: 6px;
+      color: #374151;
+    }
+
+    .text-input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      font-size: 1rem;
+      transition: border-color 0.2s;
+    }
+
+    .text-input:focus {
+      outline: none;
+      border-color: #111827;
+      box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.05);
+    }
+
+    .password-wrapper {
+      position: relative;
+      display: flex;
+    }
+
+    .password-toggle {
+      border: 1px solid #d1d5db;
+      border-left: none;
+      background: white;
+      padding: 10px 12px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .password-toggle:hover {
+      background: #f9fafb;
+    }
+
+    
+    .remember-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      font-size: 0.875rem;
+    }
+
+    .checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      color: #374151;
+    }
+
+    .link-text {
+      color: #2563eb;
+      text-decoration: none;
+    }
+
+    .link-text:hover {
+      text-decoration: underline;
+    }
+
+  
+    .submit-btn {
+      width: 100%;
+      padding: 12px;
+      background: #111827;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .submit-btn:hover {
+      background: #1f2937;
+    }
+
+
+    .terms-check {
+      margin-bottom: 16px;
+      font-size: 0.875rem;
+    }
+
+    .terms-check label {
+      color: #374151;
+    }
+
+    
+    .modal-content {
+      border-radius: 12px;
+    }
+
+    .modal-header {
+      border-bottom: 1px solid #e5e7eb;
+      padding: 20px 24px;
+    }
+
+    .modal-title {
+      font-weight: 600;
+      color: #111827;
+    }
+
+    .modal-body {
+      padding: 24px;
+    }
+
+    .modal-footer {
+      border-top: 1px solid #e5e7eb;
+      padding: 16px 24px;
+    }
+
+    
+    .bottom-footer {
+      padding: 64px 0;
+      color: #d1d5db;
+      background: #15142B;
+    }
+
+    .footer-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .footer-title {
+      color: white;
+      font-size: 1.125rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .footer-description {
+      color: #9ca3af;
+      line-height: 1.6;
+    }
+
+    .footer-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .footer-list li {
+      margin-bottom: 8px;
+    }
+
+    .footer-link {
+      color: #9ca3af;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-link:hover {
+      color: white;
+    }
+
+    .social-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .copyright-text {
+      text-align: center;
+      color: #6b7280;
+      font-size: 0.875rem;
+      margin-top: 40px;
+    }
+
+  
+    @media (max-width: 767px) {
+      .form-container {
+        padding: 24px;
+      }
+
+      .main-heading {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
 </head>
 
-<body class="bg-white font-sans">
+<body>
 
-
-<header class="fixed top-3 left-1/2 -translate-x-1/2 w-[92%] rounded-2xl bg-black/40 backdrop-blur-lg z-50">
-  <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-    <div class="flex items-center gap-3">
-      <a href="home.html" class="flex items-center gap-3">
+<header class="top-nav">
+  <div class="nav-wrapper">
+    <div class="logo-area">
+      <a href="home.html" style="display: flex; align-items: center; gap: 12px;">
         <img src="https://uploads.onecompiler.io/445s8tvxn/445qaqqbh/ChatGPT_Image_Nov_22__2025__03_10_11_PM-removebg-preview%20(1)%201%20(1).png" 
-             alt="FitGear Pro Logo" class="h-30 w-auto object-contain">
+             alt="FitGear Pro Logo" class="brand-logo">
       </a>
     </div>
 
-    <nav class="hidden md:flex items-center gap-10 text-gray-200">
-      <a href="home.html" class="hover:text-white transition">Home</a>
-      <a href="categories.html" class="hover:text-white transition">Categories</a>
-      <a href="topsellers.html" class="hover:text-white transition">Top Sellers</a>
+    <nav class="main-menu">
+      <a href="home.html" class="menu-item">Home</a>
+      <a href="categories.html" class="menu-item">Categories</a>
+      <a href="topsellers.html" class="menu-item">Top Sellers</a>
     </nav>
 
-    <div class="flex items-center gap-6 text-gray-200">
-      <a href="login.html" class="hover:text-white transition">
+    <div class="right-icons">
+      <a href="login.html" class="icon-btn">
         <i class="bi bi-person-fill text-xl"></i>
       </a>
 
-      <a href="cart.html" class="hover:text-white transition relative">
+      <a href="cart.html" class="icon-btn">
         <i class="bi bi-cart-fill text-xl"></i>
-        <span id="cart-count" class="absolute -top-2 -right-2 bg-red-500 text-white rounded-full text-xs w-5 h-5 flex items-center justify-center hidden">0</span>
+        <span id="cart-count" class="cart-number hidden">0</span>
       </a>
     </div>
   </div>
 </header>
 
-
-<div class="pt-32 px-6 pb-16">
-  <div class="max-w-md mx-auto bg-white rounded-2xl shadow-xl p-8">
-    <div class="text-center mb-8">
-      <h1 class="text-3xl font-bold mb-2">Welcome to FitGear Pro</h1>
-      <p class="text-gray-600">Sign in to your account or create a new one</p>
+<div class="content-area">
+  <div class="form-container">
+    <div class="header-section">
+      <h1 class="main-heading">Welcome to FitGear Pro</h1>
+      <p class="sub-text">Sign in to your account or create a new one</p>
     </div>
 
-  
-    <ul class="nav nav-tabs nav-justified mb-6" id="authTabs" role="tablist">
+    <ul class="nav nav-tabs nav-justified tabs-wrapper" id="authTabs" role="tablist">
       <li class="nav-item" role="presentation">
         <button class="nav-link active" id="login-tab" data-bs-toggle="tab" data-bs-target="#login" type="button">Login</button>
       </li>
@@ -61,79 +422,76 @@
     </ul>
 
     <div class="tab-content" id="authTabsContent">
-      
       <div class="tab-pane fade show active" id="login">
         <form id="login-form">
-          <div class="mb-4">
-            <label for="login-email" class="form-label font-medium">Email</label>
-            <input type="email" class="form-control py-2" id="login-email" placeholder="your.email@example.com" required>
+          <div class="input-field">
+            <label for="login-email" class="field-label">Email</label>
+            <input type="email" class="text-input" id="login-email" placeholder="your.email@example.com" required>
           </div>
-          <div class="mb-4">
-            <label for="login-password" class="form-label font-medium">Password</label>
+          <div class="input-field">
+            <label for="login-password" class="field-label">Password</label>
             <div class="input-group">
-              <input type="password" class="form-control py-2" id="login-password" placeholder="••••••••" required>
-              <button type="button" class="btn btn-outline-secondary toggle-password" data-target="login-password">
+              <input type="password" class="form-control text-input" id="login-password" placeholder="••••••••" required>
+              <button type="button" class="btn btn-outline-secondary password-toggle toggle-password" data-target="login-password">
                 <i class="bi bi-eye"></i>
               </button>
             </div>
           </div>
-          <div class="d-flex justify-content-between align-items-center mb-4">
+          <div class="remember-row">
             <div class="form-check">
               <input class="form-check-input" type="checkbox" id="rememberMe">
-              <label class="form-check-label" for="rememberMe">Remember me</label>
+              <label class="form-check-label checkbox-label" for="rememberMe">Remember me</label>
             </div>
-            <a href="#" data-bs-toggle="modal" data-bs-target="#forgotPasswordModal" class="text-primary">Forgot password?</a>
+            <a href="#" data-bs-toggle="modal" data-bs-target="#forgotPasswordModal" class="link-text">Forgot password?</a>
           </div>
-          <button type="submit" class="btn btn-dark w-100 py-3">Login</button>
+          <button type="submit" class="submit-btn">Login</button>
         </form>
       </div>
 
-      
       <div class="tab-pane fade" id="signup">
         <form id="signup-form">
-          <div class="mb-4">
-            <label for="signup-name" class="form-label font-medium">Full Name</label>
-            <input type="text" class="form-control py-2" id="signup-name" placeholder="John Doe" required>
+          <div class="input-field">
+            <label for="signup-name" class="field-label">Full Name</label>
+            <input type="text" class="text-input" id="signup-name" placeholder="John Doe" required>
           </div>
-          <div class="mb-4">
-            <label for="signup-phone" class="form-label font-medium">Phone Number</label>
-            <input type="tel" class="form-control py-2" id="signup-phone" placeholder="+1 555 123 4567" required>
+          <div class="input-field">
+            <label for="signup-phone" class="field-label">Phone Number</label>
+            <input type="tel" class="text-input" id="signup-phone" placeholder="+1 555 123 4567" required>
           </div>
-          <div class="mb-4">
-            <label for="signup-email" class="form-label font-medium">Email</label>
-            <input type="email" class="form-control py-2" id="signup-email" placeholder="your.email@example.com" required>
+          <div class="input-field">
+            <label for="signup-email" class="field-label">Email</label>
+            <input type="email" class="text-input" id="signup-email" placeholder="your.email@example.com" required>
           </div>
-          <div class="mb-4">
-            <label for="signup-password" class="form-label font-medium">Password</label>
+          <div class="input-field">
+            <label for="signup-password" class="field-label">Password</label>
             <div class="input-group">
-              <input type="password" class="form-control py-2" id="signup-password" placeholder="••••••••" required>
-              <button type="button" class="btn btn-outline-secondary toggle-password" data-target="signup-password">
+              <input type="password" class="form-control text-input" id="signup-password" placeholder="••••••••" required>
+              <button type="button" class="btn btn-outline-secondary password-toggle toggle-password" data-target="signup-password">
                 <i class="bi bi-eye"></i>
               </button>
             </div>
           </div>
-          <div class="mb-4">
-            <label for="signup-confirm-password" class="form-label font-medium">Confirm Password</label>
+          <div class="input-field">
+            <label for="signup-confirm-password" class="field-label">Confirm Password</label>
             <div class="input-group">
-              <input type="password" class="form-control py-2" id="signup-confirm-password" placeholder="••••••••" required>
-              <button type="button" class="btn btn-outline-secondary toggle-password" data-target="signup-confirm-password">
+              <input type="password" class="form-control text-input" id="signup-confirm-password" placeholder="••••••••" required>
+              <button type="button" class="btn btn-outline-secondary password-toggle toggle-password" data-target="signup-confirm-password">
                 <i class="bi bi-eye"></i>
               </button>
             </div>
           </div>
-          <div class="form-check mb-4">
+          <div class="form-check terms-check">
             <input class="form-check-input" type="checkbox" id="termsAgree" required>
             <label class="form-check-label" for="termsAgree">
-              I agree to the <a href="#" class="text-primary">Terms of Service</a> and <a href="#" class="text-primary">Privacy Policy</a>
+              I agree to the <a href="#" class="link-text">Terms of Service</a> and <a href="#" class="link-text">Privacy Policy</a>
             </label>
           </div>
-          <button type="submit" class="btn btn-dark w-100 py-3">Create Account</button>
+          <button type="submit" class="submit-btn">Create Account</button>
         </form>
       </div>
     </div>
   </div>
 </div>
-
 
 <div class="modal fade" id="forgotPasswordModal" tabindex="-1">
   <div class="modal-dialog modal-dialog-centered">
@@ -144,7 +502,7 @@
       </div>
       <div class="modal-body">
         <p class="text-muted mb-3">Enter your email address and we'll send you a link to reset your password.</p>
-        <input type="email" id="reset-email" class="form-control py-2" placeholder="Enter your email">
+        <input type="email" id="reset-email" class="text-input" placeholder="Enter your email">
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
@@ -154,30 +512,29 @@
   </div>
 </div>
 
-
-<footer class="py-16 text-gray-300" style="background-color:#15142B;">
-  <div class="max-w-7xl mx-auto px-6">
+<footer class="bottom-footer">
+  <div class="footer-container">
     <div class="row">
       <div class="col-md-6 col-lg-3 mb-4">
-        <h3 class="text-white text-lg font-semibold mb-4">About FitGear Pro</h3>
-        <p class="text-gray-400 leading-relaxed">
+        <h3 class="footer-title">About FitGear Pro</h3>
+        <p class="footer-description">
           Your one-stop shop for premium fitness and sports equipment.
         </p>
       </div>
 
       <div class="col-md-6 col-lg-3 mb-4">
-        <h3 class="text-white text-lg font-semibold mb-4">Quick Links</h3>
-        <ul class="space-y-2 text-gray-400">
-          <li><a href="#" class="hover:text-white">About Us</a></li>
-          <li><a href="#" class="hover:text-white">Contact</a></li>
-          <li><a href="#" class="hover:text-white">Shipping Info</a></li>
-          <li><a href="#" class="hover:text-white">Returns</a></li>
+        <h3 class="footer-title">Quick Links</h3>
+        <ul class="footer-list">
+          <li><a href="#" class="footer-link">About Us</a></li>
+          <li><a href="#" class="footer-link">Contact</a></li>
+          <li><a href="#" class="footer-link">Shipping Info</a></li>
+          <li><a href="#" class="footer-link">Returns</a></li>
         </ul>
       </div>
 
       <div class="col-md-6 col-lg-3 mb-4">
-        <h3 class="text-white text-lg font-semibold mb-4">Contact Us</h3>
-        <ul class="space-y-2 text-gray-400">
+        <h3 class="footer-title">Contact Us</h3>
+        <ul class="footer-list">
           <li>1-800-FITGEAR</li>
           <li>support@fitgearpro.com</li>
           <li>123 Fitness Ave, CA</li>
@@ -185,8 +542,8 @@
       </div>
 
       <div class="col-md-6 col-lg-3 mb-4">
-        <h3 class="text-white text-lg font-semibold mb-4">Follow Us</h3>
-        <div class="flex items-center space-x-4">
+        <h3 class="footer-title">Follow Us</h3>
+        <div class="social-links">
           <span>Instagram</span>
           <span>Twitter</span>
           <span>Facebook</span>
@@ -194,7 +551,7 @@
       </div>
     </div>
 
-    <div class="text-center text-gray-500 text-sm mt-10">
+    <div class="copyright-text">
       © 2025 FitGear Pro. All rights reserved.
     </div>
   </div>
@@ -203,14 +560,11 @@
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
 <script>
-
 (function() {
-
   function getCart() {
     return JSON.parse(localStorage.getItem('cart') || '[]');
   }
 
-  
   function updateCartCount() {
     const cart = getCart();
     const count = cart.reduce((sum, item) => sum + item.quantity, 0);
@@ -227,7 +581,6 @@
   document.addEventListener('DOMContentLoaded', function() {
     updateCartCount();
     
-    
     document.querySelectorAll('.toggle-password').forEach(btn => {
       btn.addEventListener('click', function() {
         const target = document.getElementById(this.dataset.target);
@@ -243,20 +596,14 @@
       });
     });
 
-    
     document.getElementById('login-form').addEventListener('submit', function(e) {
       e.preventDefault();
       const email = document.getElementById('login-email').value;
       const password = document.getElementById('login-password').value;
       
       if (email && password) {
-        
         localStorage.setItem('user', JSON.stringify({ email: email, loggedIn: true }));
-        
-        
         alert('Login successful! Redirecting to home page...');
-        
-    
         setTimeout(() => {
           window.location.href = 'home.html';
         }, 500);
@@ -265,7 +612,6 @@
       }
     });
 
-    
     document.getElementById('signup-form').addEventListener('submit', function(e) {
       e.preventDefault();
       const name = document.getElementById('signup-name').value;
@@ -274,7 +620,6 @@
       const password = document.getElementById('signup-password').value;
       const confirm = document.getElementById('signup-confirm-password').value;
       const termsAgree = document.getElementById('termsAgree').checked;
-      
       
       if (!name || !phone || !email || !password || !confirm) {
         alert('Please fill in all fields');
@@ -301,7 +646,6 @@
         return;
       }
       
-      
       localStorage.setItem('user', JSON.stringify({ 
         name: name,
         email: email, 
@@ -309,17 +653,13 @@
         loggedIn: true 
       }));
       
-      
       alert('Account created successfully! Redirecting to home page...');
-      
-      
       setTimeout(() => {
         window.location.href = 'home.html';
       }, 500);
     });
   });
 
-  
   window.resetPassword = function() {
     const email = document.getElementById('reset-email').value;
     
